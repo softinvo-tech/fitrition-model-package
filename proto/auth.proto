@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package auth;
+
+// Central auth service exposed by fitrition-server.
+// Other microservices (e.g. fitrition-appointment-server) call VerifyToken
+// to authenticate incoming requests instead of verifying JWTs themselves.
+//
+// Single source of truth: this file ships with @fitrition/models.
+// Consumers resolve it via the AUTH_PROTO_PATH export:
+//   const { AUTH_PROTO_PATH } = require("@fitrition/models");
+service AuthService {
+  rpc VerifyToken (VerifyTokenRequest) returns (VerifyTokenResponse);
+}
+
+message VerifyTokenRequest {
+  string token = 1;
+}
+
+message VerifyTokenResponse {
+  bool valid = 1;
+  string userId = 2;
+  string accountType = 3; // User | Partner | Admin | SuperAdmin
+  string name = 4;
+  string email = 5;
+  string message = 6; // reason when valid = false
+}

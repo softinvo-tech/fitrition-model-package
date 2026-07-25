@@ -1,0 +1,31 @@
+{
+  "name": "@fitrition/models",
+  "version": "1.1.0",
+  "description": "Shared Mongoose model schemas and gRPC contracts for Fitrition microservices — usable from JavaScript and TypeScript Node servers",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "proto"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "fitrition",
+    "mongoose",
+    "models",
+    "schemas"
+  ],
+  "license": "ISC",
+  "peerDependencies": {
+    "mongoose": "^8.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "mongoose": "^8.2.0",
+    "typescript": "^5.4.5"
+  }
+}

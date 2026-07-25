@@ -1,0 +1,36 @@
+// @fitrition/models — shared Mongoose schemas and gRPC contracts for all
+// Fitrition services.
+//
+// Every model is registered with a `mongoose.models.X || mongoose.model(...)`
+// guard, so importing this package multiple times (or alongside hot reload)
+// never throws OverwriteModelError. Models attach to the consumer's default
+// mongoose connection — each service calls mongoose.connect() itself.
+
+import path from "path";
+
+// Absolute path to the shared gRPC auth contract (proto/auth.proto ships with
+// this package). Works from both dist/ (installed) and src/ (development).
+export const AUTH_PROTO_PATH = path.join(__dirname, "..", "proto", "auth.proto");
+
+export * from "./addressModel";
+export * from "./appointmentModel";
+export * from "./availabilityModel";
+export * from "./dailyTrackerModel";
+export * from "./designationFeeModel";
+export * from "./feedbackModel";
+export * from "./goalModel";
+export * from "./medicineTrackerModel";
+export * from "./nutritionistModel";
+export * from "./nutri_kycModel";
+export * from "./otpModel";
+export * from "./planModel";
+export * from "./recipeRatingModel";
+export * from "./recipesModel";
+export * from "./reviewModel";
+export * from "./savedRecipeModel";
+export * from "./scheduleModel";
+export * from "./tokenModel";
+export * from "./userGroceryListModel";
+export * from "./userModel";
+export * from "./walkInMemberModel";
+export * from "./walkInSubscriptionModel";
