@@ -6,6 +6,17 @@ export type AppointmentStatus =
   | "Completed"
   | "Cancelled";
 
+export type AppointmentMode = "online" | "in_person";
+
+export type CancelledBy = "user" | "partner" | "admin";
+
+export interface IAppointmentRescheduleEntry {
+  date: string; // previous "DD/MM/YYYY"
+  time: string; // previous "02:00 pm"
+  dayOfWeek: string; // previous "Mon"
+  changedAt: Date;
+}
+
 export interface IAppointment {
   partner: Types.ObjectId;
   user: Types.ObjectId;
@@ -22,6 +33,11 @@ export interface IAppointment {
   partnerAvatar: string | null;
   consultationFee: number;
   status: AppointmentStatus;
+  mode: AppointmentMode;
+  meetingLink: string | null;
+  cancelledBy: CancelledBy | null;
+  cancellationReason: string | null;
+  rescheduleHistory: IAppointmentRescheduleEntry[];
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -65,6 +81,39 @@ const appointmentSchema = new Schema<IAppointment>(
       type: String,
       enum: ["Pending", "Confirmed", "Completed", "Cancelled"],
       default: "Pending",
+    },
+
+    // ── Mode ────────────────────────────────────────────────────────────────
+    mode: {
+      type: String,
+      enum: ["online", "in_person"],
+      required: true,
+    },
+    // Set once the appointment is confirmed for an online consultation; null otherwise.
+    meetingLink: { type: String, default: null },
+
+    // ── Cancellation ──────────────────────────────────────────────────────────
+    cancelledBy: {
+      type: String,
+      enum: ["user", "partner", "admin"],
+      default: null,
+    },
+    cancellationReason: { type: String, default: null },
+
+    // ── Reschedule audit trail ───────────────────────────────────────────────
+    // Each entry is the date/time/dayOfWeek this appointment held *before* a
+    // reschedule overwrote them. The current values always live in the
+    // top-level date/time/dayOfWeek fields.
+    rescheduleHistory: {
+      type: [
+        {
+          date: { type: String, required: true },
+          time: { type: String, required: true },
+          dayOfWeek: { type: String, required: true },
+          changedAt: { type: Date, required: true, default: Date.now },
+        },
+      ],
+      default: [],
     },
   },
   { timestamps: true }

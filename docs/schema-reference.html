@@ -1,0 +1,841 @@
+<title>Fitrition — Schema Reference</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f5f6fa;
+    --surface: #ffffff;
+    --surface-2: #eef0f6;
+    --text: #1a2030;
+    --dim: #5b6475;
+    --border: #e1e4ec;
+    --accent: #2f5ce0;
+    --accent-soft: #e8edfd;
+    --amber: #9a6300;
+    --amber-soft: #fbf0d9;
+    --violet: #6d28d9;
+    --violet-soft: #efe8fd;
+    --teal: #0d7d5f;
+    --teal-soft: #e1f5ee;
+    --red: #b3261e;
+    --red-soft: #fbe6e4;
+    --shadow: 0 1px 2px rgba(20, 24, 40, 0.04), 0 8px 24px -12px rgba(20, 24, 40, 0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0e15;
+      --surface: #121722;
+      --surface-2: #1a2130;
+      --text: #e7eaf2;
+      --dim: #99a2b6;
+      --border: #262c3c;
+      --accent: #86a0ff;
+      --accent-soft: #1d2747;
+      --amber: #ffc266;
+      --amber-soft: #3a2d10;
+      --violet: #c4a5ff;
+      --violet-soft: #2c2148;
+      --teal: #5fe3b7;
+      --teal-soft: #0f2e26;
+      --red: #ff9a92;
+      --red-soft: #3a1917;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b0e15;
+    --surface: #121722;
+    --surface-2: #1a2130;
+    --text: #e7eaf2;
+    --dim: #99a2b6;
+    --border: #262c3c;
+    --accent: #86a0ff;
+    --accent-soft: #1d2747;
+    --amber: #ffc266;
+    --amber-soft: #3a2d10;
+    --violet: #c4a5ff;
+    --violet-soft: #2c2148;
+    --teal: #5fe3b7;
+    --teal-soft: #0f2e26;
+    --red: #ff9a92;
+    --red-soft: #3a1917;
+  }
+  :root[data-theme="light"] {
+    --bg: #f5f6fa;
+    --surface: #ffffff;
+    --surface-2: #eef0f6;
+    --text: #1a2030;
+    --dim: #5b6475;
+    --border: #e1e4ec;
+    --accent: #2f5ce0;
+    --accent-soft: #e8edfd;
+    --amber: #9a6300;
+    --amber-soft: #fbf0d9;
+    --violet: #6d28d9;
+    --violet-soft: #efe8fd;
+    --teal: #0d7d5f;
+    --teal-soft: #e1f5ee;
+    --red: #b3261e;
+    --red-soft: #fbe6e4;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  ::selection { background: var(--accent-soft); }
+
+  .display {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  }
+  code, .mono {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  .layout { display: flex; min-height: 100vh; }
+
+  /* ── Sidebar ─────────────────────────────────────────────── */
+  .sidebar {
+    width: 280px;
+    flex: none;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+    padding: 22px 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .brand { display: flex; flex-direction: column; gap: 2px; }
+  .brand .mark {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 600;
+  }
+  .brand .sub { font-size: 12.5px; color: var(--dim); }
+
+  #search {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13.5px;
+    outline: none;
+  }
+  #search:focus { border-color: var(--accent); }
+
+  #toc { display: flex; flex-direction: column; gap: 14px; }
+  .toc-group .toc-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dim);
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .toc-group a {
+    display: block;
+    padding: 4px 8px;
+    margin: 0 -8px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13.5px;
+  }
+  .toc-group a:hover { background: var(--surface-2); }
+  .toc-group a .n { color: var(--dim); font-size: 12px; }
+
+  .legend {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--dim);
+  }
+  .legend .row { display: flex; align-items: center; gap: 7px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 2px 7px;
+    border-radius: 5px;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+  .badge.required { background: var(--amber-soft); color: var(--amber); }
+  .badge.ref { background: var(--violet-soft); color: var(--violet); }
+  .badge.enum, .badge.ts { background: var(--teal-soft); color: var(--teal); }
+  .badge.flag { background: var(--red-soft); color: var(--red); }
+
+  /* ── Main ────────────────────────────────────────────────── */
+  main { flex: 1; min-width: 0; padding: 40px 48px 80px; max-width: 1080px; }
+  .hero h2 {
+    font-size: 30px;
+    margin: 0 0 8px;
+    text-wrap: balance;
+  }
+  .hero p { color: var(--dim); max-width: 62ch; margin: 0 0 22px; }
+
+  .stat-strip {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    min-width: 108px;
+  }
+  .stat .v { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat .k { font-size: 11.5px; color: var(--dim); }
+
+  .category { margin-bottom: 44px; scroll-margin-top: 20px; }
+  .category > h3 {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+  .category > .blurb { color: var(--dim); font-size: 13.5px; margin: 0 0 18px; max-width: 68ch; }
+
+  .model {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    scroll-margin-top: 20px;
+    overflow: hidden;
+  }
+  .model-head {
+    padding: 16px 20px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+  }
+  .model-head .name-wrap { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .model-head h4 { margin: 0; font-size: 18px; font-weight: 600; }
+  .model-head .coll { color: var(--dim); font-size: 12.5px; }
+  .model-flags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .model-note {
+    padding: 12px 20px;
+    font-size: 13px;
+    color: var(--dim);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+
+  table.fields { width: 100%; border-collapse: collapse; }
+  table.fields th {
+    text-align: left;
+    font-size: 10.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--dim);
+    padding: 8px 20px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+  }
+  table.fields td {
+    padding: 9px 20px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    font-size: 13px;
+  }
+  table.fields tr:last-child td { border-bottom: none; }
+  table.fields td.fname { font-weight: 600; white-space: nowrap; }
+  table.fields td.ftype { color: var(--accent); white-space: nowrap; }
+  table.fields td.fdef { color: var(--dim); white-space: nowrap; }
+  table.fields td.fnote { color: var(--dim); }
+  .fields-wrap { overflow-x: auto; }
+
+  .model-foot {
+    padding: 12px 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--dim);
+  }
+  .model-foot .row { display: flex; gap: 8px; }
+  .model-foot .row .k { flex: none; width: 74px; font-weight: 700; color: var(--text); }
+  .model-foot code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+
+  a.jump { color: inherit; }
+  .hidden { display: none !important; }
+
+  @media (max-width: 860px) {
+    .sidebar { position: static; height: auto; width: 100%; }
+    .layout { flex-direction: column; }
+    main { padding: 28px 20px 60px; }
+  }
+</style>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="mark">@fitrition/models</span>
+      <h1 class="display">Schema Reference</h1>
+      <span class="sub">22 Mongoose models · fitrition-model-package</span>
+    </div>
+    <input id="search" type="text" placeholder="Search fields, models, refs…" autocomplete="off" />
+    <nav id="toc"></nav>
+    <div class="legend">
+      <div class="row"><span class="badge required">req</span> required field</div>
+      <div class="row"><span class="badge ref">ref</span> ObjectId reference</div>
+      <div class="row"><span class="badge enum">enum</span> fixed value set</div>
+      <div class="row"><span class="badge flag">note</span> inconsistency / legacy</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <h2 class="display">Field-by-field reference</h2>
+      <p>Every model, field, type, default, index and hook defined in <code>src/*.ts</code>, grouped by domain. <code>Schema.Types.Mixed</code> fields include the real-world shape recovered from <code>fitrition-server</code>'s controllers, since Mongoose itself doesn't enforce or document them.</p>
+    </div>
+    <div class="stat-strip" id="statStrip"></div>
+    <div id="content"></div>
+  </main>
+</div>
+
+<script>
+const DATA = [
+  {
+    cat: "Identity & Access",
+    blurb: "The User record and everything that authenticates or locates it.",
+    models: [
+      {
+        name: "User", collection: "users", timestamps: true,
+        note: "Central account record for members, partners, and admins. A pre-save hook forces adminApprovalStatus to \"Pending\" whenever accountType is Admin or SuperAdmin. callSchedule, weeklyHours and centerProfile are Schema.Types.Mixed — Mongoose stores and validates them as opaque objects; their real shape only exists as a convention enforced by fitrition-server's controllers (doctor/profileController.js, user/fitnessCenterController.js). Writes there call .markModified(field) since Mongoose can't auto-detect changes inside Mixed data.",
+        fields: [
+          { n: "email", t: "String", req: true, def: "—", note: "unique, trimmed" },
+          { n: "password", t: "String", req: true, def: "—" },
+          { n: "phone", t: "String", req: true, def: "—", note: "unique" },
+          { n: "name", t: "String", def: "—" },
+          { n: "dateOfBirth", t: "String", def: "—" },
+          { n: "joinedOn", t: "Date", def: "Date.now" },
+          { n: "gender", t: "enum", def: "—", enumVals: ["Male", "Female", "Other"] },
+          { n: "profilePic", t: "String", def: "null" },
+          { n: "accountType", t: "enum", def: "User", enumVals: ["User", "Partner", "Admin", "SuperAdmin"] },
+          { n: "nutri", t: "ObjectId", ref: "Nutritionist" },
+          { n: "availability", t: "ObjectId", ref: "Availability" },
+          { n: "kyc", t: "ObjectId", ref: "KYC" },
+          { n: "goal", t: "ObjectId", ref: "Goal" },
+          { n: "address", t: "ObjectId", ref: "Address" },
+          { n: "bmi", t: "String", def: "—" },
+          { n: "tbw", t: "String", def: "—" },
+          { n: "fcm", t: "String", def: "—", note: "push token" },
+          { n: "adminApprovalStatus", t: "enum", def: "Pending", enumVals: ["Pending", "Verified", "Rejected"] },
+          { n: "rejectionReason", t: "String", def: "null" },
+          { n: "partnerType", t: "String", def: "—" },
+          { n: "designation", t: "String", def: "—" },
+          { n: "experience", t: "String", def: "—" },
+          { n: "certification", t: "String", def: "—" },
+          { n: "about", t: "String", def: "—" },
+          { n: "acceptsOnline", t: "Boolean", def: "false" },
+          { n: "consultationFee", t: "Number", def: "0" },
+          { n: "callSchedule", t: "Mixed", def: "{Sun…Sat: []}", shape: "{ Mon…Sun: string[] } — each entry an exact bookable slot label matching Appointment.time, e.g. \"02:00 pm\". Queried directly as callSchedule.&lt;Day&gt; in appointmentController.js." },
+          { n: "weeklyHours", t: "Mixed", def: "null", shape: "{ genderSplit: boolean, schedule: { Mon…Sun: { isOpen: boolean, generalSlots, menSlots, womenSlots: [{ open: \"HH:mm\", close: \"HH:mm\" }] } } } — fitness-center opening hours, set via the partner app." },
+          { n: "centerProfile", t: "Mixed", def: "null", shape: "{ logo, website, publicPhone, address: { city, state, … }, location: { lat, lng }, facilities: string[], images: string[], videos: string[] } — public fitness-center listing." },
+        ],
+        hooks: ["pre(\"save\") — locks adminApprovalStatus to \"Pending\" for Admin/SuperAdmin"],
+      },
+      {
+        name: "Address", collection: "addresses", timestamps: false,
+        note: "One address document per address; a user can hold several via separate documents (no back-reference array on User).",
+        fields: [
+          { n: "user", t: "ObjectId", ref: "User", req: true },
+          { n: "addressType", t: "enum", req: true, def: "Primary", enumVals: ["Primary", "Secondary", "Work"] },
+          { n: "apartment", t: "String", def: "—" },
+          { n: "area", t: "String", def: "—" },
+          { n: "city", t: "String", req: true },
+          { n: "state", t: "String", req: true },
+          { n: "pincode", t: "String", req: true },
+          { n: "country", t: "String", req: true, def: "India" },
+        ],
+      },
+      {
+        name: "KYC", collection: "kycs", timestamps: true,
+        note: "One KYC document per user; aadhar/pan sub-documents and each certificate carry their own independent verification status.",
+        fields: [
+          { n: "user", t: "ObjectId", ref: "User", req: true },
+          { n: "aadhar", t: "{aadharNumber, frontImage, backImage, status}", def: "—" },
+          { n: "pan", t: "{panNumber, frontImage, status}", def: "—" },
+          { n: "certificates", t: "[{name, image, status}]", def: "[]" },
+          { n: "status", t: "enum", def: "Pending", enumVals: ["Pending", "Verified", "Rejected"] },
+          { n: "rejectionReason", t: "String", def: "—" },
+        ],
+      },
+      {
+        name: "PhoneOtp", collection: "phoneotps", timestamps: false,
+        note: "Self-expiring OTP document — MongoDB TTL index deletes it 30 minutes after creation regardless of whether it was consumed.",
+        fields: [
+          { n: "phone", t: "String", req: true },
+          { n: "otp", t: "String", req: true },
+          { n: "createdAt", t: "Date", def: "Date.now" },
+        ],
+        indexes: ["TTL on createdAt — expires: 1800s (30 min)"],
+      },
+      {
+        name: "Token", collection: "tokens", timestamps: false,
+        note: "Refresh/reset tokens. Unlike PhoneOtp's relative TTL, expired_at's TTL index fires at the exact Date value stored (expires: 0 means \"at expireAt\", not \"0 seconds after creation\").",
+        fields: [
+          { n: "userId", t: "ObjectId", ref: "User" },
+          { n: "token", t: "String", req: true },
+          { n: "created_at", t: "Date", def: "Date.now" },
+          { n: "expired_at", t: "Date", def: "—" },
+        ],
+        indexes: ["TTL on expired_at — expires: 0 (deletes exactly at the stored Date)"],
+      },
+    ],
+  },
+  {
+    cat: "Consultation & Scheduling",
+    blurb: "Booking a partner's time: the live Appointment flow, the partner-facing schedule/availability data, and post-visit review.",
+    models: [
+      {
+        name: "Appointment", collection: "appointments", timestamps: true,
+        note: "The live booking record. Partner and user identity/fee are snapshotted at booking time (userName, partnerName, consultationFee, …) so history stays stable even if the underlying User record later changes. date/time/dayOfWeek are plain strings, not Date — they're formatted to match User.callSchedule slot strings exactly, not parsed for range queries.",
+        fields: [
+          { n: "partner", t: "ObjectId", ref: "User", req: true },
+          { n: "user", t: "ObjectId", ref: "User", req: true },
+          { n: "userName", t: "String", def: "\"\"" },
+          { n: "userAge", t: "String", def: "\"\"" },
+          { n: "userGender", t: "String", def: "\"\"" },
+          { n: "userPhone", t: "String", def: "\"\"" },
+          { n: "consultationReason", t: "String", def: "\"\"" },
+          { n: "date", t: "String", req: true, note: "\"DD/MM/YYYY\"" },
+          { n: "time", t: "String", req: true, note: "\"02:00 pm\" — must match a callSchedule slot" },
+          { n: "dayOfWeek", t: "String", req: true, note: "\"Mon\" — derived from date at write time" },
+          { n: "partnerName", t: "String", def: "\"\"" },
+          { n: "partnerDesignation", t: "String", def: "\"\"" },
+          { n: "partnerAvatar", t: "String", def: "null" },
+          { n: "consultationFee", t: "Number", def: "0", note: "fee snapshot, locked at booking" },
+          { n: "status", t: "enum", def: "Pending", enumVals: ["Pending", "Confirmed", "Completed", "Cancelled"] },
+        ],
+        indexes: ["unique {partner, date, time}, partialFilterExpression: status in [Pending, Confirmed] — a partner's slot frees up again once Cancelled/Completed"],
+      },
+      {
+        name: "Review", collection: "reviews", timestamps: true,
+        note: "One review per completed Appointment; moderation status gates whether it's shown publicly.",
+        fields: [
+          { n: "user", t: "ObjectId", ref: "User", req: true },
+          { n: "doctor", t: "ObjectId", ref: "User", req: true },
+          { n: "appointment", t: "ObjectId", ref: "Appointment", req: true },
+          { n: "rating", t: "Number", req: true, note: "1–5" },
+          { n: "comment", t: "String", req: true },
+          { n: "status", t: "enum", def: "Pending", enumVals: ["Pending", "Approved", "Rejected"] },
+        ],
+        indexes: ["{doctor: 1}"],
+      },
+      {
+        name: "Feedback", collection: "feedbacks", timestamps: true,
+        note: "App-wide feedback/bug-report inbox, not consultation-specific — product distinguishes the Doctor app from the User app.",
+        fields: [
+          { n: "user", t: "ObjectId", ref: "User", req: true },
+          { n: "feedbackType", t: "enum", req: true, enumVals: ["bug_report", "feature_request", "general_feedback", "feedback"] },
+          { n: "message", t: "String", req: true, note: "max 1000 chars" },
+          { n: "rating", t: "Number", def: "1", note: "1–5" },
+          { n: "product", t: "enum", req: true, def: "User", enumVals: ["Doctor", "User"] },
+          { n: "images", t: "[{url}]", def: "[]" },
+          { n: "status", t: "enum", def: "Pending", enumVals: ["Pending", "Reviewed", "Resolved", "Rejected"] },
+          { n: "feedbackMessage", t: "String", def: "—", note: "admin's response, max 1000 chars" },
+        ],
+      },
+      {
+        name: "Availability", collection: "availabilities", timestamps: true,
+        note: "Full 24-hour slot grid per weekday with available/checked booleans. Not read or written by the live booking flow in fitrition-server (appointmentController.js / profileController.js query User.callSchedule directly) — confirm whether this is legacy or serves a different screen before building on it.",
+        flags: ["not wired into live booking flow — verify before use"],
+        fields: [
+          { n: "doctorId", t: "ObjectId", ref: "User", req: true },
+          { n: "designation", t: "ObjectId", ref: "DesinationFee", req: true, note: "ref string is the legacy \"DesinationFee\" name" },
+          { n: "availability", t: "[{day, slots: [{startTime, endTime, available, checked}]}]", def: "24h grid × 7 days" },
+          { n: "description", t: "String", req: true },
+        ],
+      },
+      {
+        name: "Schedule", collection: "schedules", timestamps: false,
+        note: "Per-weekday arrays of {time, available, appointment} slots, keyed by lowercase day (sun…sat) rather than callSchedule's Sun…Sat. Also not referenced by the live appointment controllers — same legacy/parallel-system question as Availability.",
+        flags: ["not wired into live booking flow — verify before use"],
+        fields: [
+          { n: "userId", t: "ObjectId", ref: "User" },
+          { n: "sun / mon / tue / wed / thu / fri / sat", t: "[{time, available, appointment}]", def: "—", note: "available: \"Available\"|\"Not Available\"; appointment: \"Yes\"|\"No\"" },
+        ],
+      },
+      {
+        name: "Nutritionist", collection: "nutritionists", timestamps: false,
+        note: "Extended profile for a nutritionist partner. designation's ref string is \"Designation\" — no model in this package registers that name (the actual fee model registers as \"DesinationFee\"), so this ref never populates. schedule ref points at the Schedule model above, reinforcing that Schedule was part of an earlier scheduling design.",
+        flags: ["designation ref (\"Designation\") does not match any registered model name"],
+        fields: [
+          { n: "designation", t: "ObjectId", ref: "Designation", note: "⚠ no model registers this name" },
+          { n: "degree", t: "[String]", def: "[]" },
+          { n: "description", t: "String", def: "—" },
+          { n: "practice", t: "Date", def: "—" },
+          { n: "schedule", t: "ObjectId", ref: "Schedule" },
+          { n: "treated", t: "[ObjectId]", ref: "Appointment", def: "[]" },
+          { n: "feedback", t: "[ObjectId]", ref: "Feedback", def: "[]" },
+        ],
+      },
+      {
+        name: "DesignationFee", collection: "desinationfees", timestamps: true,
+        note: "Registered under the model name \"DesinationFee\" (misspelling kept intentionally) so the existing desinationfees collection keeps working. Exported TS name (DesignationFee) is spelled correctly — only the Mongoose registration string preserves the typo.",
+        flags: ["registered name \"DesinationFee\" — intentional legacy misspelling"],
+        fields: [
+          { n: "designation", t: "String", req: true },
+          { n: "fee", t: "Number", req: true },
+          { n: "discount", t: "Number", def: "0" },
+        ],
+      },
+    ],
+  },
+  {
+    cat: "Plans & Memberships",
+    blurb: "Sellable offerings for fitness centers, professionals and wellness partners, plus walk-in (non-app) member tracking.",
+    models: [
+      {
+        name: "Plan", collection: "plans", timestamps: true,
+        note: "One schema serves three partner groups (fitness_center / fitness_professional / health_wellness) — most fields are only meaningful for one group and default to null for the others. final_price is computed by a pre-save hook from price and discount, never set directly.",
+        flags: ["branch_ids refs \"Branch\" — no Branch model exists in this package"],
+        fields: [
+          { n: "partner_id", t: "ObjectId", ref: "User", req: true },
+          { n: "partner_group", t: "enum", def: "null", enumVals: ["fitness_center", "fitness_professional", "health_wellness"] },
+          { n: "name", t: "String", req: true },
+          { n: "description", t: "String", def: "\"\"" },
+          { n: "category", t: "enum", def: "null", note: "fitness_center only", enumVals: ["gym", "yoga", "dance", "martial_arts", "swimming", "crossfit", "pilates", "zumba", "cycling", "other"] },
+          { n: "type", t: "enum", def: "null", note: "fitness_center only", enumVals: ["duration", "session", "hybrid"] },
+          { n: "duration_days", t: "Number", def: "null" },
+          { n: "allowed_time", t: "enum", def: "full_day", enumVals: ["morning", "evening", "full_day"] },
+          { n: "max_members", t: "Number", def: "null" },
+          { n: "freeze_allowed", t: "Boolean", def: "false" },
+          { n: "max_freeze_days", t: "Number", def: "0" },
+          { n: "total_sessions", t: "Number", def: "null", note: "sessions/consultations in the package" },
+          { n: "session_mode", t: "enum", def: "null", note: "professional/wellness only", enumVals: ["in_person", "online", "both"] },
+          { n: "session_duration_mins", t: "Number", def: "null" },
+          { n: "validity_days", t: "Number", def: "null" },
+          { n: "includes_follow_up", t: "Boolean", def: "false" },
+          { n: "price", t: "Number", req: true, note: "min 0" },
+          { n: "original_price", t: "Number", def: "null" },
+          { n: "discount", t: "{mode, value}", def: "{percentage, 0}" },
+          { n: "final_price", t: "Number", note: "computed by pre-save hook" },
+          { n: "features", t: "[String]", def: "[]" },
+          { n: "branch_ids", t: "[ObjectId]", ref: "Branch", def: "[]", note: "⚠ \"Branch\" model not registered" },
+          { n: "offer_start_date", t: "Date", def: "null" },
+          { n: "offer_end_date", t: "Date", def: "null" },
+          { n: "is_active", t: "Boolean", def: "true" },
+          { n: "is_deleted", t: "Boolean", def: "false" },
+          { n: "total_subscriptions", t: "Number", def: "0" },
+          { n: "created_by", t: "enum", def: "partner", enumVals: ["partner", "admin"] },
+        ],
+        indexes: ["{partner_id, is_active, is_deleted}", "{partner_group, is_active}"],
+        hooks: ["pre(\"save\") — computes final_price from price + discount"],
+      },
+      {
+        name: "WalkInMember", collection: "walkinmembers", timestamps: true,
+        note: "Members a partner tracks manually (no app account) — full intake profile plus a visit log. dietPlan is Mixed with no shape recovered from fitrition-server in this pass; treat as unverified until confirmed.",
+        fields: [
+          { n: "doctor", t: "ObjectId", ref: "User", req: true },
+          { n: "name", t: "String", req: true },
+          { n: "phone", t: "String", req: true },
+          { n: "goal", t: "String", req: true },
+          { n: "isActive", t: "Boolean", def: "true" },
+          { n: "isDeleted", t: "Boolean", def: "false" },
+          { n: "deletedAt", t: "Date", def: "null" },
+          { n: "visits", t: "[{date, sessionType, notes}]", def: "[]", note: "sessionType enum: Initial Assessment / Diet Consultation / Progress Check / Follow-up / Other" },
+          { n: "joinedDate", t: "Date", def: "Date.now" },
+          { n: "email / dob / gender", t: "String / Date / String", def: "null" },
+          { n: "height / weight", t: "Number", def: "null" },
+          { n: "bloodGroup / medicalConditions / injuries", t: "String", def: "null" },
+          { n: "onMedications / doctorClearance", t: "Boolean", def: "false" },
+          { n: "activityLevel / occupationType / dietPreference", t: "String", def: "null" },
+          { n: "sleepHours", t: "Number", def: "null" },
+          { n: "emergencyContact", t: "{name, phone}", def: "{null, null}" },
+          { n: "dietPlan", t: "Mixed", def: "null", shape: "Weekly diet plan keyed by morning/afternoon/evening/night slots — exact shape not yet confirmed against fitrition-server." },
+        ],
+      },
+      {
+        name: "WalkInSubscription", collection: "walkinsubscriptions", timestamps: true,
+        note: "A WalkInMember's purchase of a Plan-like package, tracked manually by the partner rather than through checkout.",
+        fields: [
+          { n: "walkInMember", t: "ObjectId", ref: "WalkInMember", req: true },
+          { n: "partner", t: "ObjectId", ref: "User", req: true },
+          { n: "planName", t: "String", req: true },
+          { n: "planType", t: "String", def: "null" },
+          { n: "membershipType", t: "enum", def: "duration", enumVals: ["duration", "session", "hybrid"] },
+          { n: "totalSessions", t: "Number", def: "null" },
+          { n: "sessionsUsed", t: "Number", def: "0" },
+          { n: "startDate", t: "Date", req: true },
+          { n: "endDate", t: "Date", def: "null" },
+          { n: "amount", t: "Number", req: true },
+          { n: "amountPaid", t: "Number", def: "null" },
+          { n: "paymentMethod", t: "String", def: "null" },
+          { n: "status", t: "enum", def: "active", enumVals: ["active", "expired", "cancelled"] },
+          { n: "notes", t: "String", def: "null" },
+        ],
+      },
+    ],
+  },
+  {
+    cat: "Nutrition & Recipes",
+    blurb: "Recipe authoring/moderation and the user-facing save/rate/shop loop around them.",
+    models: [
+      {
+        name: "Recipes", collection: "recipes", timestamps: true,
+        note: "nutritionistName/Photo/IsVerified are snapshotted at approval time and frozen after — a nutritionist's later profile edits or verification changes don't retroactively alter already-approved recipes.",
+        fields: [
+          { n: "nutritionistId", t: "ObjectId", ref: "User", req: true },
+          { n: "nutritionistName", t: "String", def: "—" },
+          { n: "nutritionistPhoto", t: "String", def: "—" },
+          { n: "nutritionistIsVerified", t: "Boolean", def: "false", note: "snapshot at approval time" },
+          { n: "title", t: "String", req: true },
+          { n: "image", t: "String", req: true },
+          { n: "description", t: "String", def: "—" },
+          { n: "calories / fats / proteins / carbs", t: "Number", req: true },
+          { n: "fiber / sodium", t: "Number", def: "0" },
+          { n: "prepTime", t: "String", req: true },
+          { n: "cookTime", t: "String", def: "—" },
+          { n: "difficulty", t: "enum", req: true, enumVals: ["easy", "medium", "hard"] },
+          { n: "serves", t: "String", req: true },
+          { n: "type", t: "enum", req: true, enumVals: ["breakfast", "lunch", "dinner", "snack"] },
+          { n: "cuisineType", t: "String", def: "—" },
+          { n: "dietTags", t: "[String]", def: "[]" },
+          { n: "ingredients", t: "[{name, quantity}]", def: "[]" },
+          { n: "methods", t: "[String]", req: true },
+          { n: "status", t: "enum", def: "draft", enumVals: ["draft", "pending", "approved", "rejected"] },
+          { n: "submittedAt / reviewedAt", t: "Date", def: "—" },
+          { n: "reviewedBy", t: "ObjectId", ref: "User" },
+          { n: "rejectionNote", t: "String", def: "—" },
+          { n: "rating", t: "Number", def: "0" },
+          { n: "ratingCount / saveCount", t: "Number", def: "0" },
+        ],
+        indexes: ["{status}", "{nutritionistId, status}", "text index on {title}"],
+      },
+      {
+        name: "RecipeRating", collection: "reciperatings", timestamps: true,
+        note: "One rating per user per recipe; the unique index is what enforces that, not application logic.",
+        fields: [
+          { n: "userId", t: "ObjectId", ref: "User", req: true },
+          { n: "recipeId", t: "ObjectId", ref: "Recipes", req: true },
+          { n: "rating", t: "Number", req: true, note: "1–5" },
+        ],
+        indexes: ["unique {userId, recipeId}"],
+      },
+      {
+        name: "SavedRecipe", collection: "savedrecipes", timestamps: false,
+        note: "Bookmarks — one document per user/recipe pair.",
+        fields: [
+          { n: "userId", t: "ObjectId", ref: "User", req: true },
+          { n: "recipeId", t: "ObjectId", ref: "Recipes", req: true },
+          { n: "savedAt", t: "Date", def: "Date.now" },
+        ],
+        indexes: ["unique {userId, recipeId}"],
+      },
+      {
+        name: "UserGroceryList", collection: "usergrocerylists", timestamps: true,
+        note: "One list per user per calendar month, holding one grocery sub-list per saved recipe for that month.",
+        fields: [
+          { n: "userId", t: "ObjectId", ref: "User", req: true },
+          { n: "month", t: "Number", req: true, note: "1–12" },
+          { n: "year", t: "Number", req: true },
+          { n: "recipes", t: "[{recipeId, recipeTitle, recipeImage, allPurchased, items: [{name, quantity, purchased}]}]", def: "[]" },
+        ],
+        indexes: ["unique {userId, year, month}"],
+      },
+    ],
+  },
+  {
+    cat: "Health Tracking",
+    blurb: "Daily self-reported metrics, medication reminders, and a user's standing goals.",
+    models: [
+      {
+        name: "DailyTracker", collection: "dailytrackers", timestamps: true,
+        note: "One document per user per calendar day; water/steps/sleep are each a {goal, achieved} pair.",
+        fields: [
+          { n: "user", t: "ObjectId", ref: "User", req: true },
+          { n: "dateString", t: "String", req: true, note: "\"YYYY-MM-DD\"" },
+          { n: "water / steps / sleep", t: "{goal, achieved}", def: "{0, 0}" },
+        ],
+        indexes: ["unique {user, dateString}"],
+      },
+      {
+        name: "MedicineTracker", collection: "medicinetrackers", timestamps: true,
+        note: "One document per medication per dose-slot per day; nextRingTime/ringCount drive reminder scheduling client-side.",
+        fields: [
+          { n: "user", t: "ObjectId", ref: "User", req: true },
+          { n: "name", t: "String", req: true },
+          { n: "dose", t: "String", req: true },
+          { n: "dateString", t: "String", req: true, note: "\"YYYY-MM-DD\"" },
+          { n: "slot", t: "enum", req: true, enumVals: ["Morning", "Afternoon", "Evening", "Night"] },
+          { n: "status", t: "enum", req: true, def: "pending", enumVals: ["pending", "taken", "missed", "skipped"] },
+          { n: "instructions / frequency", t: "String", def: "null" },
+          { n: "alarmTime", t: "String", def: "null", note: "\"HH:MM\"" },
+          { n: "nextRingTime", t: "Date", def: "null" },
+          { n: "ringCount", t: "Number", def: "0" },
+        ],
+      },
+      {
+        name: "Goal", collection: "goals", timestamps: false,
+        note: "Standing targets across nine metrics, each a uniform {current, goal, unit} shape.",
+        fields: [
+          { n: "weight", t: "{current, goal, unit}", def: "unit: kg" },
+          { n: "height", t: "{current, goal, unit}", def: "unit: cm" },
+          { n: "calories", t: "{current, goal, unit}", def: "unit: kcal" },
+          { n: "protein / fats / carbs", t: "{current, goal, unit}", def: "unit: g" },
+          { n: "water", t: "{current, goal, unit}", def: "unit: ml" },
+          { n: "steps", t: "{current, goal, unit}", def: "unit: steps" },
+          { n: "sleep", t: "{current, goal, unit}", def: "unit: hours" },
+        ],
+      },
+    ],
+  },
+];
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function slug(s) {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
+function fieldRow(f) {
+  const badges = [];
+  if (f.req) badges.push('<span class="badge required">req</span>');
+  if (f.ref) badges.push(`<span class="badge ref">ref: ${esc(f.ref)}</span>`);
+  if (f.enumVals) badges.push(`<span class="badge enum">${f.enumVals.map(esc).join(" · ")}</span>`);
+  let noteHtml = f.note ? esc(f.note) : "";
+  if (f.shape) {
+    noteHtml += (noteHtml ? "<br/>" : "") + `<span class="mono" style="opacity:.9">${f.shape}</span>`;
+  }
+  return `
+    <tr>
+      <td class="fname mono">${esc(f.n)}</td>
+      <td class="ftype mono">${esc(f.t)}</td>
+      <td class="fdef mono">${f.def ? esc(f.def) : "—"}</td>
+      <td class="fnote">${badges.join(" ")}${badges.length && noteHtml ? " " : ""}${noteHtml}</td>
+    </tr>`;
+}
+
+function modelCard(m) {
+  const id = slug(m.name);
+  const flagBadges = (m.flags || []).map((f) => `<span class="badge flag" title="${esc(f)}">note</span>`).join(" ");
+  const footRows = [];
+  if (m.indexes && m.indexes.length) {
+    footRows.push(`<div class="row"><span class="k">Indexes</span><span>${m.indexes.map((i) => `<code>${esc(i)}</code>`).join("<br/>")}</span></div>`);
+  }
+  if (m.hooks && m.hooks.length) {
+    footRows.push(`<div class="row"><span class="k">Hooks</span><span>${m.hooks.map(esc).join("<br/>")}</span></div>`);
+  }
+  return `
+  <section class="model" id="${id}" data-search="${esc(m.name + " " + m.collection + " " + m.fields.map((f) => f.n).join(" "))}">
+    <div class="model-head">
+      <div class="name-wrap">
+        <h4>${esc(m.name)}</h4>
+        <span class="coll mono">${esc(m.collection)}</span>
+      </div>
+      <div class="model-flags">
+        ${m.timestamps ? '<span class="badge ts">timestamps</span>' : ""}
+        ${flagBadges}
+      </div>
+    </div>
+    ${m.note ? `<div class="model-note">${m.note}</div>` : ""}
+    <div class="fields-wrap">
+      <table class="fields">
+        <thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Notes</th></tr></thead>
+        <tbody>${m.fields.map(fieldRow).join("")}</tbody>
+      </table>
+    </div>
+    ${footRows.length ? `<div class="model-foot">${footRows.join("")}</div>` : ""}
+  </section>`;
+}
+
+function categorySection(cat) {
+  return `
+  <section class="category" id="cat-${slug(cat.cat)}">
+    <h3>${esc(cat.cat)}</h3>
+    <p class="blurb">${esc(cat.blurb)}</p>
+    ${cat.models.map(modelCard).join("")}
+  </section>`;
+}
+
+function renderToc() {
+  const html = DATA.map(
+    (cat) => `
+    <div class="toc-group">
+      <div class="toc-label"><span>${esc(cat.cat)}</span><span class="n">${cat.models.length}</span></div>
+      ${cat.models.map((m) => `<a class="jump" href="#${slug(m.name)}">${esc(m.name)}</a>`).join("")}
+    </div>`
+  ).join("");
+  document.getElementById("toc").innerHTML = html;
+}
+
+function renderStats() {
+  const totalModels = DATA.reduce((a, c) => a + c.models.length, 0);
+  const totalFields = DATA.reduce((a, c) => a + c.models.reduce((b, m) => b + m.fields.length, 0), 0);
+  const totalIndexes = DATA.reduce((a, c) => a + c.models.reduce((b, m) => b + (m.indexes ? m.indexes.length : 0), 0), 0);
+  const totalHooks = DATA.reduce((a, c) => a + c.models.reduce((b, m) => b + (m.hooks ? m.hooks.length : 0), 0), 0);
+  const stats = [
+    ["Models", totalModels],
+    ["Fields", totalFields],
+    ["Indexes", totalIndexes],
+    ["Hooks", totalHooks],
+  ];
+  document.getElementById("statStrip").innerHTML = stats
+    .map(([k, v]) => `<div class="stat"><div class="v">${v}</div><div class="k">${esc(k)}</div></div>`)
+    .join("");
+}
+
+function renderContent() {
+  document.getElementById("content").innerHTML = DATA.map(categorySection).join("");
+}
+
+function setupSearch() {
+  const input = document.getElementById("search");
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    document.querySelectorAll(".model").forEach((el) => {
+      const hay = el.getAttribute("data-search").toLowerCase();
+      el.classList.toggle("hidden", q.length > 0 && !hay.includes(q));
+    });
+    document.querySelectorAll(".category").forEach((cat) => {
+      const anyVisible = [...cat.querySelectorAll(".model")].some((m) => !m.classList.contains("hidden"));
+      cat.classList.toggle("hidden", q.length > 0 && !anyVisible);
+    });
+  });
+}
+
+renderToc();
+renderStats();
+renderContent();
+setupSearch();
+</script>

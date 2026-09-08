@@ -11,6 +11,8 @@ export interface IAddress {
   state: string;
   pincode: string;
   country: string;
+  latitude?: number;
+  longitude?: number;
 }
 
 const addressSchema = new Schema<IAddress>({
@@ -48,6 +50,8 @@ const addressSchema = new Schema<IAddress>({
     default: "India",
     required: true,
   },
+  latitude: { type: Number },
+  longitude: { type: Number },
 });
 
 export const Address: Model<IAddress> =
