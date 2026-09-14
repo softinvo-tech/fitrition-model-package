@@ -2,9 +2,9 @@
 
 Shared Mongoose model schemas for all Fitrition services. Written in TypeScript, compiled to CommonJS JavaScript with type declarations — so it works in **any Node server, whether it is written in JavaScript or TypeScript**.
 
-Contains all 22 models currently used by `fitrition-server`:
+Contains shared models used across the Fitrition services, including:
 
-`Address`, `Appointment`, `Availability`, `DailyTracker`, `DesignationFee`, `Feedback`, `Goal`, `KYC`, `MedicineTracker`, `Nutritionist`, `PhoneOtp`, `Plan`, `RecipeRating`, `Recipes`, `Review`, `SavedRecipe`, `Schedule`, `Token`, `User`, `UserGroceryList`, `WalkInMember`, `WalkInSubscription`
+`Address`, `Appointment`, `Availability`, `DailyTracker`, `DesignationFee`, `Feedback`, `Goal`, `KYC`, `MedicineTracker`, `Nutritionist`, `Order`, `PhoneOtp`, `Plan`, `Product`, `RecipeRating`, `Recipes`, `Review`, `SavedRecipe`, `Schedule`, `Token`, `User`, `UserGroceryList`, `WalkInMember`, `WalkInSubscription`
 
 Model names and collections are identical to the ones in `fitrition-server`, so every service reads and writes the same MongoDB data.
 
