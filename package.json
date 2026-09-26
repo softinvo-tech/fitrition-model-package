@@ -1,6 +1,6 @@
 {
   "name": "@fitrition/models",
-  "version": "1.3.0",
+  "version": "1.5.0",
   "description": "Shared Mongoose model schemas and gRPC contracts for Fitrition microservices — usable from JavaScript and TypeScript Node servers",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

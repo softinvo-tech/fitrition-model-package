@@ -1,11 +1,16 @@
 import mongoose, { Model, Schema, Types } from "mongoose";
 
 export const PRODUCT_TYPES = [
+  // Kept for existing catalogue records. Use the more specific values below for new products.
   "health_supplement",
+  "supplement",
+  "protein",
   "ayurveda",
   "fmcg",
   "electrolytes",
   "fitness_equipment",
+  "fitness_accessory",
+  "fitness_apparel",
   "other",
 ] as const;
 
@@ -59,6 +64,7 @@ export interface IAyurvedaDetails {
 }
 
 export interface IEquipmentDetails {
+  equipmentType?: string;
   material?: string;
   color?: string;
   lengthCm?: number;
@@ -66,6 +72,38 @@ export interface IEquipmentDetails {
   heightCm?: number;
   itemWeightKg?: number;
   maximumUserWeightKg?: number;
+  warrantyMonths?: number;
+  includedItems: string[];
+  assemblyRequired?: boolean;
+  resistanceLevels?: number;
+  maximumLoadKg?: number;
+}
+
+export interface ISupplementDetails {
+  supplementCategory?: string;
+  form?: string;
+  proteinPerServingGrams?: number;
+  caloriesPerServing?: number;
+  activeIngredients: string[];
+  targetGoals: string[];
+  recommendedFor: string[];
+}
+
+export interface IApparelDetails {
+  audience?: "men" | "women" | "unisex" | "kids";
+  fabric?: string;
+  fit?: string;
+  availableSizes: string[];
+  availableColors: string[];
+  sizeChartUrl?: string;
+  careInstructions?: string;
+}
+
+export interface IAccessoryDetails {
+  accessoryType?: string;
+  material?: string;
+  color?: string;
+  compatibleWith: string[];
   warrantyMonths?: number;
   includedItems: string[];
 }
@@ -110,8 +148,11 @@ export interface IProduct {
   dietaryType: DietaryType;
   isVegetarian?: boolean;
   consumableDetails?: IConsumableDetails;
+  supplementDetails?: ISupplementDetails;
   ayurvedaDetails?: IAyurvedaDetails;
   equipmentDetails?: IEquipmentDetails;
+  apparelDetails?: IApparelDetails;
+  accessoryDetails?: IAccessoryDetails;
   shipping?: IShippingDetails;
   regulatory?: IRegulatoryDetails;
   attributes: Map<string, string>;
@@ -178,6 +219,7 @@ const ayurvedaDetailsSchema = new Schema<IAyurvedaDetails>(
 
 const equipmentDetailsSchema = new Schema<IEquipmentDetails>(
   {
+    equipmentType: { type: String, trim: true, maxlength: 100 },
     material: { type: String, trim: true, maxlength: 100 },
     color: { type: String, trim: true, maxlength: 80 },
     lengthCm: { type: Number, min: 0 },
@@ -185,6 +227,47 @@ const equipmentDetailsSchema = new Schema<IEquipmentDetails>(
     heightCm: { type: Number, min: 0 },
     itemWeightKg: { type: Number, min: 0 },
     maximumUserWeightKg: { type: Number, min: 0 },
+    warrantyMonths: { type: Number, min: 0 },
+    includedItems: { type: [String], default: [] },
+    assemblyRequired: { type: Boolean },
+    resistanceLevels: { type: Number, min: 0 },
+    maximumLoadKg: { type: Number, min: 0 },
+  },
+  { _id: false }
+);
+
+const supplementDetailsSchema = new Schema<ISupplementDetails>(
+  {
+    supplementCategory: { type: String, trim: true, maxlength: 100 },
+    form: { type: String, trim: true, maxlength: 80 },
+    proteinPerServingGrams: { type: Number, min: 0 },
+    caloriesPerServing: { type: Number, min: 0 },
+    activeIngredients: { type: [String], default: [] },
+    targetGoals: { type: [String], default: [] },
+    recommendedFor: { type: [String], default: [] },
+  },
+  { _id: false }
+);
+
+const apparelDetailsSchema = new Schema<IApparelDetails>(
+  {
+    audience: { type: String, enum: ["men", "women", "unisex", "kids"] },
+    fabric: { type: String, trim: true, maxlength: 200 },
+    fit: { type: String, trim: true, maxlength: 80 },
+    availableSizes: { type: [String], default: [] },
+    availableColors: { type: [String], default: [] },
+    sizeChartUrl: { type: String, trim: true },
+    careInstructions: { type: String, trim: true, maxlength: 2000 },
+  },
+  { _id: false }
+);
+
+const accessoryDetailsSchema = new Schema<IAccessoryDetails>(
+  {
+    accessoryType: { type: String, trim: true, maxlength: 100 },
+    material: { type: String, trim: true, maxlength: 100 },
+    color: { type: String, trim: true, maxlength: 80 },
+    compatibleWith: { type: [String], default: [] },
     warrantyMonths: { type: Number, min: 0 },
     includedItems: { type: [String], default: [] },
   },
@@ -244,8 +327,11 @@ const productSchema = new Schema<IProduct>(
     dietaryType: { type: String, enum: DIETARY_TYPES, default: "not_applicable" },
     isVegetarian: { type: Boolean },
     consumableDetails: { type: consumableDetailsSchema, default: undefined },
+    supplementDetails: { type: supplementDetailsSchema, default: undefined },
     ayurvedaDetails: { type: ayurvedaDetailsSchema, default: undefined },
     equipmentDetails: { type: equipmentDetailsSchema, default: undefined },
+    apparelDetails: { type: apparelDetailsSchema, default: undefined },
+    accessoryDetails: { type: accessoryDetailsSchema, default: undefined },
     shipping: { type: shippingSchema, default: undefined },
     regulatory: { type: regulatorySchema, default: undefined },
     attributes: { type: Map, of: String, default: {} },

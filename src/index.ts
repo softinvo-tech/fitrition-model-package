@@ -7,6 +7,7 @@
 // mongoose connection — each service calls mongoose.connect() itself.
 
 import path from "path";
+export { default as mongoose } from "mongoose";
 
 // Absolute path to the shared gRPC auth contract (proto/auth.proto ships with
 // this package). Works from both dist/ (installed) and src/ (development).
@@ -15,6 +16,8 @@ export const AUTH_PROTO_PATH = path.join(__dirname, "..", "proto", "auth.proto")
 export * from "./addressModel";
 export * from "./appointmentModel";
 export * from "./availabilityModel";
+export * from "./cartModel";
+export * from "./couponModel";
 export * from "./dailyTrackerModel";
 export * from "./designationFeeModel";
 export * from "./feedbackModel";
