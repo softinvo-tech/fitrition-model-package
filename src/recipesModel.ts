@@ -3,6 +3,7 @@ import mongoose, { Schema, Model, Types } from "mongoose";
 export type RecipeDifficulty = "easy" | "medium" | "hard";
 export type RecipeType = "breakfast" | "lunch" | "dinner" | "snack";
 export type RecipeStatus = "draft" | "pending" | "approved" | "rejected";
+export type RecipeCategory = "prepared_meal" | "simple_food" | "drink";
 
 export interface IRecipeIngredient {
   name: string;
@@ -19,7 +20,8 @@ export interface IRecipe {
 
   // ── Core fields ───────────────────────────────────────────
   title: string;
-  image: string;
+  category: RecipeCategory;
+  image?: string;
   description?: string;
 
   // ── Nutrition ─────────────────────────────────────────────
@@ -31,11 +33,16 @@ export interface IRecipe {
   sodium: number;
 
   // ── Metadata ──────────────────────────────────────────────
-  prepTime: string;
+  prepTime?: string;
   cookTime?: string;
-  difficulty: RecipeDifficulty;
-  serves: string;
-  type: RecipeType;
+  difficulty?: RecipeDifficulty;
+  serves?: string;
+  /** Explicit basis for nutrition values; legacy recipes have this unset until reviewed. */
+  nutritionBasis?: "per_serving" | "per_recipe" | "per_quantity";
+  servingsYield?: number;
+  basisQuantity?: number;
+  basisUnit?: "g" | "ml" | "serving";
+  type?: RecipeType;
   cuisineType?: string;
   dietTags: string[];
 
@@ -62,6 +69,7 @@ export interface IRecipe {
 const difficultyEnum = ["easy", "medium", "hard"];
 const typeEnum = ["breakfast", "lunch", "dinner", "snack"];
 const statusEnum = ["draft", "pending", "approved", "rejected"];
+const categoryEnum: RecipeCategory[] = ["prepared_meal", "simple_food", "drink"];
 
 const recipeSchema = new Schema<IRecipe>(
   {
@@ -78,7 +86,8 @@ const recipeSchema = new Schema<IRecipe>(
 
     // ── Core fields (existing) ────────────────────────────────
     title: { type: String, required: true, trim: true },
-    image: { type: String, required: true },
+    category: { type: String, enum: categoryEnum, default: "prepared_meal", required: true },
+    image: { type: String, required: function (this: IRecipe) { return this.category === "prepared_meal"; } },
     description: { type: String },
 
     // ── Nutrition ─────────────────────────────────────────────
@@ -90,11 +99,15 @@ const recipeSchema = new Schema<IRecipe>(
     sodium: { type: Number, default: 0 },
 
     // ── Metadata ──────────────────────────────────────────────
-    prepTime: { type: String, required: true },
+    prepTime: { type: String, required: function (this: IRecipe) { return this.category === "prepared_meal"; } },
     cookTime: { type: String },
-    difficulty: { type: String, enum: difficultyEnum, required: true },
-    serves: { type: String, required: true },
-    type: { type: String, enum: typeEnum, required: true },
+    difficulty: { type: String, enum: difficultyEnum, required: function (this: IRecipe) { return this.category === "prepared_meal"; } },
+    serves: { type: String, required: function (this: IRecipe) { return this.category === "prepared_meal"; } },
+    nutritionBasis: { type: String, enum: ["per_serving", "per_recipe", "per_quantity"], required: function (this: IRecipe) { return this.category !== "prepared_meal"; } },
+    servingsYield: { type: Number, min: 1, required: function (this: IRecipe) { return this.nutritionBasis === "per_recipe"; } },
+    basisQuantity: { type: Number, min: 0.01, required: function (this: IRecipe) { return this.nutritionBasis === "per_quantity"; } },
+    basisUnit: { type: String, enum: ["g", "ml", "serving"], required: function (this: IRecipe) { return this.nutritionBasis === "per_quantity"; } },
+    type: { type: String, enum: typeEnum, required: function (this: IRecipe) { return this.category === "prepared_meal"; } },
     cuisineType: { type: String },
     dietTags: [{ type: String }],
 
@@ -105,7 +118,7 @@ const recipeSchema = new Schema<IRecipe>(
         quantity: { type: String, required: true },
       },
     ],
-    methods: { type: [String], required: true },
+    methods: { type: [String], required: function (this: IRecipe) { return this.category === "prepared_meal"; } },
 
     // ── Moderation ────────────────────────────────────────────
     status: { type: String, enum: statusEnum, default: "draft" },
@@ -123,6 +136,7 @@ const recipeSchema = new Schema<IRecipe>(
 );
 
 recipeSchema.index({ status: 1 });
+recipeSchema.index({ category: 1, status: 1 });
 recipeSchema.index({ nutritionistId: 1, status: 1 });
 recipeSchema.index({ title: "text" });
 
