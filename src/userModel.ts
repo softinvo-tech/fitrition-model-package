@@ -49,6 +49,10 @@ export interface IUser {
 
   // ── Fitness Center / Establishment profile ────────────────────────────────
   centerProfile: unknown;
+  // Handle staff type at login to find this center (Fitness Centers only).
+  // Lowercase, unique across centers. See fitrition-partner-app/lib/doc/center_staff.md.
+  username?: string;
+  usernameHistory?: { username: string; changedAt: Date }[];
 
   createdAt?: Date;
   updatedAt?: Date;
@@ -162,6 +166,14 @@ const userSchema = new Schema<IUser>(
     centerProfile: {
       type: Schema.Types.Mixed,
       default: null,
+    },
+
+    // Center username used by the staff login. Sparse so only centers that set one
+    // are indexed; previous values are kept so a released name is not reused at once.
+    username: { type: String, trim: true, lowercase: true, unique: true, sparse: true },
+    usernameHistory: {
+      type: [new Schema({ username: String, changedAt: Date }, { _id: false })],
+      default: undefined,
     },
   },
   {
